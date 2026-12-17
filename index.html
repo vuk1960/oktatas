@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="docTitle">Jézus nyomában a Szentföldön – Digitális Útikönyv</title>
+<script src="utazas_config.js"></script>
+<style>
+  :root {
+    --primary: #0f4c81;
+    --secondary: #1e6fa8;
+    --accent: #d97706;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --car-btn: #0369a1;
+    --walk-btn: #15803d;
+    --culture-btn: #6d28d9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #0f4c81 0%, #1d4ed8 100%);
+    color: white;
+    padding: 1.6rem 1rem;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  header h1 { font-size: 1.55rem; margin-bottom: 0.3rem; }
+  header p { font-size: 0.94rem; opacity: 0.92; }
+  .container { max-width: 980px; margin: 1.2rem auto 2rem; padding: 0 1rem; }
+
+  /* Vízszintesen görgethető napválasztó csúszka */
+  .slider-shell {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--card);
+    padding: 0.55rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin-bottom: 1.2rem;
+  }
+  .slide-arrow {
+    background: #e2e8f0;
+    color: var(--primary);
+    border: none;
+    width: 34px;
+    height: 52px;
+    border-radius: 8px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .slide-arrow:hover { background: #cbd5e1; }
+  .day-slider {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    padding: 0.15rem;
+    flex: 1;
+  }
+  .day-pill {
+    flex: 0 0 128px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 0.5rem 0.65rem;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.18s;
+    color: var(--text);
+  }
+  .day-pill:hover { border-color: var(--secondary); background: #eff6ff; }
+  .day-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    box-shadow: 0 3px 8px rgba(15,76,129,0.28);
+  }
+  .day-pill .p-num { font-weight: 700; font-size: 0.92rem; display: block; }
+  .day-pill .p-date { font-size: 0.76rem; opacity: 0.85; display: block; margin-top: 0.1rem; }
+
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    margin-bottom: 1.2rem;
+  }
+  .day-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.8rem;
+    border-bottom: 2px solid var(--bg);
+    padding-bottom: 0.9rem;
+    margin-bottom: 1rem;
+  }
+  .day-head h2 { color: var(--primary); font-size: 1.32rem; margin-bottom: 0.25rem; }
+  .day-meta { color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .action-btn {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    padding: 0.48rem 0.88rem;
+    border-radius: 8px;
+    font-size: 0.83rem;
+    font-weight: 600;
+  }
+  .action-btn.car { background: var(--car-btn); }
+  .action-btn.walk { background: var(--walk-btn); }
+  .action-btn.culture { background: var(--culture-btn); }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+  }
+  .info-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.8rem 0.95rem;
+  }
+  .info-box strong { display: block; font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.2rem; }
+
+  .section-block {
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+  }
+  .section-block h3 { color: var(--primary); font-size: 0.98rem; margin-bottom: 0.35rem; }
+  .tip-box {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: 9px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid var(--accent);
+    font-size: 0.92rem;
+  }
+  .culture-banner {
+    margin-top: 0.85rem;
+    padding: 0.75rem 1rem;
+    border-radius: 9px;
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .culture-banner span { font-size: 0.9rem; color: #4c1d95; font-weight: 600; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.7rem;
+    font-size: 0.9rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.7rem;
+    text-align: left;
+  }
+  th { background: #eff6ff; color: var(--primary); font-size: 0.82rem; }
+  .day-footer-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-top: 1.1rem;
+  }
+  .pager-btn {
+    background: #e2e8f0;
+    color: var(--text);
+    border: none;
+    padding: 0.5rem 0.95rem;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.86rem;
+  }
+  .pager-btn:hover:not(:disabled) { background: #cbd5e1; }
+  .pager-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="tripTitle">Jézus nyomában a Szentföldön</h1>
+  <p id="tripSubtitle">Bibliai és kulturális program • 2027. június 20–25. (5 éjszaka / 6 nap)</p>
+</header>
+
+<div class="container">
+  <div class="slider-shell">
+    <button type="button" class="slide-arrow" onclick="scrollSlider(-260)" title="Balra">‹</button>
+    <div id="daySlider" class="day-slider"></div>
+    <button type="button" class="slide-arrow" onclick="scrollSlider(260)" title="Jobbra">›</button>
+  </div>
+
+  <div id="dayCard" class="card"></div>
+</div>
+
+<script>
+const DEFAULT_START = "2027-06-20";
+const DAYS_DATA = [{"day": 1, "title": "Budapest → Tel-Aviv → Yafo → Haifa → Tiberias", "start": "Budapest (HU) – Liszt Ferenc repülőtér", "stay": "Tiberias (IL)", "km": 155, "stops": "Tel-Aviv, Yafo ókori kikötőváros, Haifa (Karmel-hegy, Bahai-kertrendszer)", "sights": "Tel-Aviv buszos városnézés, Yafo főtere és Szent Péter-temploma, képzőművészpark, parti sikátorok, Haifa Bahai-kertrendszer (UNESCO világörökség)", "tip": "Yafóból és a Karmel-hegyi Bahai-kertek felső teraszáról is látványos panoráma nyílik a Földközi-tengerre. A szent helyek miatt már az első napon érdemes vállat és térdet takaró ruhát kéznél tartani.", "carUrl": "https://www.google.com/maps/dir/?api=1&origin=Ben+Gurion+Airport,+Israel&destination=Tiberias,+Israel&waypoints=Jaffa,+Tel+Aviv|Baha%27i+Gardens,+Haifa&travelmode=driving", "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Clock+Tower,+Jaffa&destination=Abrasha+Park,+Jaffa&waypoints=St.+Peter%27s+Church,+Jaffa&travelmode=walking", "walkStops": "Óratorony tér → Szent Péter-templom → Abrasha képzőművészpark → Ókori kikötői sikátorok", "schedule": [["Délelőtt", "Repülőút Budapestről Tel-Avivba", "Ben Gurion repülőtér", "Idegenvezető fogadja a csoportot"], ["Kora délután", "Buszos városnézés Tel-Avivban, majd séta Yafóban", "Yafo (Szent Péter-templom, park, sikátorok)", "Kilátás a Földközi-tengerre és Tel-Avivra"], ["Délután", "Bahai-kertrendszer megtekintése", "Haifa, Karmel-hegy", "UNESCO világörökség"], ["Este", "Utazás Tiberiasba, szállás elfoglalása, vacsora", "Tiberias", "Vacsora a szállodában"]]}, {"day": 2, "title": "Genezáreti-tó → Jardenit → Tabgha → Capernaum → Názáret", "start": "Tiberias (IL)", "stay": "Betlehem", "km": 190, "stops": "Jardenit, Tiberias, Mária Magdolna szülőhelye (Magdala), Boldogmondások hegye, Tabgha, Capernaum, Názáret", "sights": "Jordán folyó hagyományos keresztelőhelye (Yardenit), Boldogmondások hegye, Tabgha (kenyér- és halszaporítás csodája), Capernaum (régi zsinagóga és Péter háza), Názáret (Angyali Üdvözlet temploma, magyar freskó)", "tip": "A názáreti Angyali Üdvözlet templomában az oltár közelében érdemes kifejezetten megkeresni a magyar freskót.", "carUrl": "https://www.google.com/maps/dir/?api=1&origin=Tiberias,+Israel&destination=Bethlehem&waypoints=Yardenit,+Israel|Mount+of+Beatitudes|Tabgha,+Israel|Capernaum,+Israel|Nazareth,+Israel&travelmode=driving", "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Tabgha,+Israel&destination=Capernaum,+Israel&travelmode=walking", "walkStops": "Tabgha (Kenyér- és halszaporítás temploma) → Genezáreti-tó partja → Capernaum (régi zsinagóga és Péter háza)", "schedule": [["08:00 – 10:00", "Yardenit keresztelőhely és Tiberias", "Jordán folyó, Mária Magdolna szülőhelyének érintése", "Reggeli után indulás"], ["10:00 – 12:30", "Genezáreti-tó északi szent helyei", "Boldogmondások hegye, Tabgha", "Kenyér- és halszaporítás csodájának színhelye"], ["12:30 – 14:00", "Capernaum romterülete", "Régi zsinagóga és Péter háza", ""], ["14:30 – 16:00", "Angyali Üdvözlet temploma", "Názáret", "Magyar freskó az oltár közelében"], ["16:00 – 19:30", "Utazás Betlehembe, szállás és vacsora", "Betlehem", ""]]}, {"day": 3, "title": "Jeruzsálem (Olajfák hegye, Getszemáni, Yad Vashem, Újváros)", "start": "Betlehem", "stay": "Betlehem", "km": 35, "stops": "Olajfák hegye, Virágvasárnap útja, Dominus Flevit, Getszemáni kert, Yad Vashem, Knesset, Menóra", "sights": "Jeruzsálemi panoráma az Olajfák hegyéről, Dominus Flevit kápolna, Nemzetek Temploma (Getszemáni templom), Elárulás barlangja, Szűz Mária sírja, Yad Vashem holokauszt emlékhely, Knesset és Menóra kívülről", "tip": "A Yad Vashem emlékhelyen opcionálisan fülhallgató kérhető (4 EUR/fő). Az Olajfák hegyéről lefelé a Virágvasárnap útja meredek, kényelmes, csúszásmentes cipő ajánlott.", "carUrl": "https://www.google.com/maps/dir/?api=1&origin=Bethlehem&destination=Bethlehem&waypoints=Mount+of+Olives,+Jerusalem|Yad+Vashem,+Jerusalem|Knesset,+Jerusalem&travelmode=driving", "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Mount+of+Olives,+Jerusalem&destination=Tomb+of+the+Virgin+Mary,+Jerusalem&waypoints=Dominus+Flevit,+Jerusalem|Garden+of+Gethsemane,+Jerusalem|Church+of+All+Nations,+Jerusalem&travelmode=walking", "walkStops": "Olajfák hegye kilátó → Virágvasárnap útja → Dominus Flevit → Getszemáni kert → Nemzetek Temploma → Elárulás barlangja → Szűz Mária sírja", "schedule": [["08:30 – 10:30", "Olajfák hegye és Virágvasárnap útja", "Olajfák hegye, Dominus Flevit kápolna", "Panoráma Jeruzsálem óvárosára"], ["10:30 – 12:30", "Getszemáni kert és szentélyei", "Nemzetek Temploma, Elárulás barlangja, Szűz Mária sírja", ""], ["13:30 – 16:00", "Holokauszt emlékhely megtekintése", "Yad Vashem", "Kérhető fülhallgató: 4 EUR/fő"], ["16:15 – 17:30", "Buszos városnézés Jeruzsálem új városrészében", "Knesset (Parlament) és Menóra", "Megtekintés kívülről"], ["18:00 – 20:00", "Szállás és vacsora Betlehemben", "Betlehem", ""]]}, {"day": 4, "title": "Jeruzsálem óvárosa és Betlehem (Születés temploma)", "start": "Betlehem", "stay": "Betlehem", "km": 25, "stops": "Oroszlános kapu, Via Dolorosa, Siratófal, Cion-hegy, Betlehem", "sights": "Jeruzsálem óvárosa (UNESCO világörökség): Oroszlános kapu, Via Dolorosa, Siratófal, Cion-hegy, Dávid király sírja, Utolsó Vacsora terme, Szent Sír Templom; délután Betlehem Születés temploma (UNESCO világörökség)", "tip": "A Siratófalnál, a Cion-hegyen és a templomokban is szigorú a visszafogott öltözködés (fedett váll és térd).", "carUrl": "https://www.google.com/maps/dir/?api=1&origin=Bethlehem&destination=Bethlehem&waypoints=Lions%27+Gate,+Jerusalem|Church+of+the+Nativity,+Bethlehem&travelmode=driving", "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Lions%27+Gate,+Jerusalem&destination=Church+of+the+Holy+Sepulchre,+Jerusalem&waypoints=Via+Dolorosa,+Jerusalem|Western+Wall,+Jerusalem|Mount+Zion,+Jerusalem|Cenacle,+Jerusalem&travelmode=walking", "walkStops": "Oroszlános kapu → Via Dolorosa → Siratófal → Cion-hegy (Dávid király sírja, Utolsó Vacsora terme) → Szent Sír Templom", "schedule": [["08:30 – 13:30", "Jeruzsálem óvárosi séta", "Oroszlános kapu, Via Dolorosa, Siratófal, Cion-hegy, Szent Sír Templom", "UNESCO világörökség"], ["14:30 – 17:00", "Születés temploma megtekintése", "Betlehem", "UNESCO világörökség"], ["18:00 – 20:00", "Szállás és vacsora Betlehemben", "Betlehem", ""]]}, {"day": 5, "title": "Holt-tenger → Ein-Gedi → Qumran → Massada", "start": "Betlehem", "stay": "Betlehem", "km": 210, "stops": "Ein-Gedi oázis, Qumran, Holt-tenger, Massada erőd", "sights": "Ein-Gedi oázis (Dávid és Saul története), Qumran (holt-tengeri tekercsek története elhaladáskor), lebegés a Holt-tengerben, Heródes fellegvára Massadán drótkötélpályával (UNESCO világörökség)", "tip": "A Massada drótkötélpálya ára 45 EUR/fő (a helyszínen fizetendő). Fürdőruha, papucs, törölköző és sok ivóvíz kötelező a júniusi hőségben.", "carUrl": "https://www.google.com/maps/dir/?api=1&origin=Bethlehem&destination=Bethlehem&waypoints=Ein+Gedi,+Israel|Qumran,+West+Bank|Dead+Sea|Masada,+Israel&travelmode=driving", "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Ein+Gedi+Nature+Reserve&destination=David+Waterfall,+Ein+Gedi&travelmode=walking", "walkStops": "Ein-Gedi természetvédelmi bejárat → Oázis sziklái (Dávid és Saul története) → Massada fennsík és ciszterna", "schedule": [["08:30 – 10:30", "Könnyű séta az Ein-Gedi oázisban", "Ein-Gedi", "Dávid és Saul történetét idéző sziklák"], ["10:45 – 11:15", "Elhaladás Qumran település mellett", "Qumran", "Idegenvezetői ismertető a tekercsekről"], ["11:30 – 13:15", "Fürdés és lebegés a Holt-tengerben", "Holt-tenger partja", "A világ legmélyebben fekvő pontja"], ["14:00 – 16:30", "Massada erőd (drótkötélpályával)", "Massada", "UNESCO • 45 EUR/fő helyszínen"], ["17:00 – 19:30", "Visszatérés Betlehembe, szállás, vacsora", "Betlehem", "Kilátás az Amonita és Moabita hegyekre"]]}, {"day": 6, "title": "Ein Karem → Lakis → Tel-Aviv → Budapest", "start": "Betlehem", "stay": "Budapest (HU – hazautazás)", "km": 115, "stops": "Ein Karem, Lakis (Tel Lakis), Tel-Aviv (Ben Gurion repülőtér)", "sights": "Ein Karem domboldali városka és Keresztelő Szent János temploma (születési barlang), Lakis erőd (i. e. 701-es asszír ostrom emléke), hazautazás Budapestre", "tip": "A program 5 éjszakát és 6 naptári napot ölel fel (2027. június 20–25.). A repülőtéri biztonsági ellenőrzésre érdemes bőséges időkeretet hagyni.", "carUrl": "https://www.google.com/maps/dir/?api=1&origin=Bethlehem&destination=Ben+Gurion+Airport,+Israel&waypoints=Ein+Karem,+Jerusalem|Tel+Lachish+National+Park&travelmode=driving", "walkUrl": "https://www.google.com/maps/dir/?api=1&origin=Ein+Karem,+Jerusalem&destination=Church+of+St.+John+the+Baptist,+Ein+Karem&travelmode=walking", "walkStops": "Ein Karem domboldali utcácskái → Keresztelő Szent János temploma és születési barlangja", "schedule": [["08:30 – 10:30", "Ein Karem és Keresztelő Szent János temploma", "Ein Karem", "Barlang jelzi a szent születési helyét"], ["11:30 – 13:30", "Lakis erőd megtekintése", "Lakis (Tel Lakis)", "Az i. e. 701-es asszír ostrom helyszíne"], ["14:00 – 15:30", "Továbbutazás Tel-Avivba, transzfer a repülőtérre", "Ben Gurion repülőtér", "Utazás Budapestre"]]}];
+
+const MONTHS_HU = ["január", "február", "március", "április", "május", "június", "július", "augusztus", "szeptember", "október", "november", "december"];
+const WEEKDAYS_HU = ["vasárnap", "hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat"];
+
+let activeDayIdx = 0;
+
+function getStartDateStr() {
+  const cfg = window.UTAZAS_CONFIG || {};
+  return cfg.indulasDatum || DEFAULT_START;
+}
+
+function calcDate(offsetDays) {
+  const parts = getStartDateStr().split("-");
+  const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  dt.setDate(dt.getDate() + offsetDays);
+  return dt;
+}
+
+function fmtShort(dt) {
+  return String(dt.getMonth() + 1).padStart(2, "0") + "." + String(dt.getDate()).padStart(2, "0") + ".";
+}
+
+function fmtFull(dt) {
+  return dt.getFullYear() + ". " + MONTHS_HU[dt.getMonth()] + " " + String(dt.getDate()).padStart(2, "0") + ". (" + WEEKDAYS_HU[dt.getDay()] + ")";
+}
+
+function scrollSlider(px) {
+  document.getElementById("daySlider").scrollLeft += px;
+}
+
+function renderSlider() {
+  const slider = document.getElementById("daySlider");
+  slider.innerHTML = "";
+  DAYS_DATA.forEach((d, idx) => {
+    const dt = calcDate(idx);
+    const pill = document.createElement("button");
+    pill.type = "button";
+    pill.className = "day-pill" + (idx === activeDayIdx ? " active" : "");
+    pill.innerHTML = `<span class="p-num">${d.day}. nap</span><span class="p-date">${fmtShort(dt)}</span>`;
+    pill.onclick = () => selectDay(idx);
+    slider.appendChild(pill);
+  });
+}
+
+function selectDay(idx) {
+  activeDayIdx = idx;
+  renderSlider();
+  const activePill = document.querySelectorAll(".day-pill")[idx];
+  if (activePill) {
+    activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }
+  renderDayCard(DAYS_DATA[idx], idx);
+}
+
+function renderDayCard(d, idx) {
+  const dt = calcDate(idx);
+  const schedRows = d.schedule.map(r => `
+    <tr>
+      <td><strong>${r[0]}</strong></td>
+      <td>${r[1]}</td>
+      <td>${r[2]}</td>
+      <td>${r[3] || "–"}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("dayCard").innerHTML = `
+    <div class="day-head">
+      <div>
+        <h2>${d.day}. nap: ${d.title}</h2>
+        <div class="day-meta">${fmtFull(dt)} • Becsült közúti táv: ${d.km} km</div>
+      </div>
+      <div class="btn-group">
+        <a href="${d.carUrl}" target="_blank" rel="noopener" class="action-btn car">Autós / buszos útvonal</a>
+        <a href="${d.walkUrl}" target="_blank" rel="noopener" class="action-btn walk">Gyalogos séta</a>
+        <a href="${d.day}nap.html" class="action-btn culture">A nap kulturális leírása →</a>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <strong>Indulás</strong>
+        ${d.start}
+      </div>
+      <div class="info-box">
+        <strong>Szálláshely</strong>
+        ${d.stay}
+      </div>
+      <div class="info-box">
+        <strong>Érintett megállók</strong>
+        ${d.stops}
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h3>Fő látnivalók</h3>
+      <p>${d.sights}</p>
+    </div>
+
+    <div class="section-block">
+      <h3>Gyalogos városnéző útvonal megállói</h3>
+      <p>${d.walkStops}</p>
+      <div class="culture-banner">
+        <span>Részletes történelmi, bibliai és kulturális ismertető, képek és videók</span>
+        <a href="${d.day}nap.html" class="action-btn culture">A nap kulturális leírása (${d.day}nap.html) →</a>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>Helyi gyakorlati tipp:</strong> ${d.tip}
+    </div>
+
+    <div class="section-block">
+      <h3>Napi időbeosztás és programterv</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Idősáv</th>
+            <th>Programpont</th>
+            <th>Helyszín</th>
+            <th>Megjegyzés / díj</th>
+          </tr>
+        </thead>
+        <tbody>${schedRows}</tbody>
+      </table>
+    </div>
+
+    <div class="day-footer-nav">
+      <button type="button" class="pager-btn" onclick="selectDay(${idx - 1})" ${idx === 0 ? "disabled" : ""}>← Előző nap</button>
+      <button type="button" class="pager-btn" onclick="selectDay(${idx + 1})" ${idx === DAYS_DATA.length - 1 ? "disabled" : ""}>Következő nap →</button>
+    </div>
+  `;
+}
+
+window.onload = function() {
+  const cfg = window.UTAZAS_CONFIG || {};
+  if (cfg.utazasNeve) {
+    document.getElementById("tripTitle").textContent = cfg.utazasNeve;
+    document.getElementById("docTitle").textContent = cfg.utazasNeve + " – Digitális Útikönyv";
+  }
+  selectDay(0);
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>2. Nap – Genezáreti-tó → Jardenit → Tabgha → Capernaum → Názáret | Kulturális Útikönyv</title>
+<script src="utazas_config.js"></script>
+<script src="admin_vezerlo.js"></script>
+<style>
+  :root {
+    --primary: #0f4c81;
+    --secondary: #1e6fa8;
+    --accent: #d97706;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --car-btn: #0369a1;
+    --walk-btn: #15803d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  header {
+    background: linear-gradient(135deg, #0f4c81 0%, #1d4ed8 100%);
+    color: white;
+    padding: 1.6rem 1rem;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  header h1 { font-size: 1.5rem; margin-bottom: 0.3rem; }
+  header p { font-size: 0.92rem; opacity: 0.92; }
+  .nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0a355c;
+    padding: 0.6rem 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-btn {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    text-decoration: none;
+    padding: 0.45rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+  .nav-btn:hover { background: var(--accent); }
+  .container { max-width: 920px; margin: 1.4rem auto; padding: 0 1rem; }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    margin-bottom: 1.4rem;
+    border: 1px solid var(--border);
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .badge {
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    border-radius: 20px;
+  }
+  h2 {
+    color: var(--primary);
+    font-size: 1.25rem;
+    border-bottom: 2px solid var(--bg);
+    padding-bottom: 0.45rem;
+    margin-bottom: 0.9rem;
+  }
+  h3 {
+    color: var(--secondary);
+    font-size: 1.05rem;
+    margin: 1rem 0 0.4rem;
+  }
+  p { margin-bottom: 0.85rem; }
+  .fact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 0.8rem;
+  }
+  .fact-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--secondary);
+    padding: 0.9rem;
+    border-radius: 8px;
+  }
+  .fact-box strong { display: block; color: var(--primary); margin-bottom: 0.3rem; }
+
+  .link-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 0.85rem;
+  }
+  .ext-link {
+    display: inline-block;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    text-decoration: none;
+    padding: 0.38rem 0.78rem;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+  .ext-link:hover { background: #dbeafe; }
+  .add-photo-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: #f8fafc;
+    color: #475569;
+    border: 1px dashed #94a3b8;
+    padding: 0.36rem 0.72rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .add-photo-mini-btn:hover {
+    background: #e0f2fe;
+    color: #0369a1;
+    border-color: #0369a1;
+  }
+  .add-video-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px dashed #fca5a5;
+    padding: 0.36rem 0.72rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .add-video-mini-btn:hover {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #dc2626;
+  }
+
+  .thumb-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.8rem;
+  }
+  .thumb-strip:empty { display: none; }
+  .thumb-item {
+    position: relative;
+    width: 118px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .thumb-item:hover { transform: translateY(-2px); }
+  .thumb-item img {
+    width: 118px;
+    height: 78px;
+    object-fit: cover;
+    display: block;
+    background: #1e293b;
+  }
+  .video-play-badge {
+    position: absolute;
+    top: 22px;
+    left: 42px;
+    width: 34px;
+    height: 34px;
+    background: rgba(220, 38, 38, 0.9);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    padding-left: 2px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+  .video-fallback-thumb {
+    width: 118px;
+    height: 78px;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.4rem;
+  }
+  .thumb-cap {
+    font-size: 0.72rem;
+    color: var(--text);
+    padding: 0.25rem 0.35rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .map-btn {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 0.95rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-right: 0.5rem;
+    margin-top: 0.4rem;
+  }
+  .map-btn.car { background: var(--car-btn); }
+  .map-btn.walk { background: var(--walk-btn); }
+
+  .notes-area {
+    width: 100%;
+    min-height: 130px;
+    padding: 0.85rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.8rem;
+  }
+  .save-note-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.55rem 1.1rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .save-note-btn:hover { background: var(--secondary); }
+  .download-html-btn {
+    background: #15803d;
+    color: white;
+    border: none;
+    padding: 0.55rem 1.1rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .download-html-btn:hover { background: #166534; }
+  .save-status {
+    font-size: 0.85rem;
+    color: #15803d;
+    font-weight: 600;
+  }
+
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.85);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-backdrop.open { display: flex; }
+  .upload-modal {
+    background: white;
+    border-radius: 12px;
+    max-width: 460px;
+    width: 100%;
+    padding: 1.4rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  .upload-modal h3 {
+    margin: 0 0 0.9rem;
+    color: var(--primary);
+    font-size: 1.15rem;
+  }
+  .paste-zone {
+    border: 2px dashed #94a3b8;
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 0.9rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.9rem;
+    transition: 0.2s;
+  }
+  .paste-zone.has-image {
+    border-color: #15803d;
+    background: #f0fdf4;
+    color: #166534;
+    font-weight: 600;
+  }
+  .paste-preview-img {
+    max-width: 100%;
+    max-height: 150px;
+    border-radius: 6px;
+    margin-top: 0.5rem;
+    display: none;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .modal-field { margin-bottom: 0.9rem; }
+  .modal-field label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  .modal-field input[type="text"],
+  .modal-field input[type="url"],
+  .modal-field input[type="file"] {
+    width: 100%;
+    padding: 0.52rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.92rem;
+  }
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .btn-cancel {
+    background: #e2e8f0;
+    color: var(--text);
+    border: none;
+    padding: 0.5rem 0.95rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-confirm {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .lightbox-box {
+    position: relative;
+    background: #0f172a;
+    color: white;
+    border-radius: 12px;
+    max-width: 880px;
+    width: 100%;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+  }
+  .lightbox-img-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    max-height: 74vh;
+  }
+  .lightbox-img-wrap img {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 8px;
+    object-fit: contain;
+  }
+  .video-embed-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 70vh;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .video-embed-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .video-local-fallback {
+    width: 100%;
+    padding: 2rem 1.5rem;
+    background: #1e293b;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .video-local-fallback img {
+    max-width: 460px;
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  }
+  .video-big-play-btn {
+    display: inline-block;
+    background: #dc2626;
+    color: white;
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    box-shadow: 0 4px 12px rgba(220,38,38,0.4);
+  }
+  .video-big-play-btn:hover { background: #b91c1c; }
+  .lb-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.22);
+    color: white;
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 10;
+  }
+  .lb-nav:hover { background: rgba(255,255,255,0.4); }
+  .lb-prev { left: 10px; }
+  .lb-next { right: 10px; }
+  .lb-footer {
+    margin-top: 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    text-align: left;
+  }
+  .lb-caption-input {
+    flex: 1;
+    min-width: 200px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: white;
+    padding: 0.42rem 0.7rem;
+    border-radius: 6px;
+    font-size: 0.92rem;
+  }
+  .lb-meta-tag {
+    font-size: 0.8rem;
+    color: #94a3b8;
+  }
+  .lb-btn-ext {
+    background: #0284c7;
+    color: white;
+    text-decoration: none;
+    padding: 0.42rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .lb-btn-del {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 0.42rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lb-btn-close {
+    background: #334155;
+    color: white;
+    border: none;
+    padding: 0.42rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>2. Nap: Genezáreti-tó → Jardenit → Tabgha → Capernaum → Názáret</h1>
+  <p id="dayHeaderSub">2027. június 21. (hétfő) • Táv: 190 km • Galilea evangéliumi helyszíneitől Názáreten át Betlehemig</p>
+</header>
+
+<div class="nav-bar">
+  <a href="1nap.html" class="nav-btn">← Előző: 1. nap</a>
+  <a href="izrael_5napos kultúrális utiterv.html" class="nav-btn">Főoldal</a>
+  <a href="3nap.html" class="nav-btn">Következő: 3. nap →</a>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <div class="badge-row">
+      <span class="badge">Genezáreti-tó</span>
+      <span class="badge">Jardenit (Jordán)</span>
+      <span class="badge">Tabgha & Capernaum</span>
+      <span class="badge">Názáret • Magyar freskó</span>
+    </div>
+    <p>Reggeli után a Genezáreti-tó partján fekvő szent helyeket járjuk be: <strong>Yardenitben</strong> a Jordán folyó hagyományos keresztelőhelyét, majd Tiberiason és Mária Magdolna születési helyének érintésével a <strong>Boldogmondások hegyét</strong>, <strong>Tabghát</strong> és <strong>Capernaumot</strong>. Délután <strong>Názáretben</strong> az Angyali Üdvözlet templomát látogatjuk meg, estére pedig <strong>Betlehembe</strong> érkezünk.</p>
+    <div>
+      <a href="https://www.google.com/maps/dir/?api=1&origin=Tiberias,+Israel&destination=Bethlehem&waypoints=Yardenit,+Israel|Mount+of+Beatitudes|Tabgha,+Israel|Capernaum,+Israel|Nazareth,+Israel&travelmode=driving" target="_blank" rel="noopener" class="map-btn car">Autós / buszos útvonal (190 km)</a>
+      <a href="https://www.google.com/maps/dir/?api=1&origin=Tabgha,+Israel&destination=Capernaum,+Israel&travelmode=walking" target="_blank" rel="noopener" class="map-btn walk">Tabgha – Capernaum séta térképen</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. Megálló: Yardenit, Tiberias és Mária Magdolna szülőhelye (Magdala)</h2>
+    <p>A Genezáreti-tó déli kifolyásánál fekvő Yardenit a Jordán folyó hagyományos keresztelőhelye, ahová zarándokok ezrei érkeznek a világ minden tájáról. A nyugati parton Tiberiason át haladva érintjük Magdalát, Mária Magdolna szülőhelyét.</p>
+    <div class="fact-grid">
+      <div class="fact-box">
+        <strong>Yardenit keresztelőhely</strong>
+        Az eukaliptuszfák árnyékában húzódó folyópart falain több mint száz nyelven – köztük magyarul is – olvasható Márk evangéliumának keresztelési idézete.
+      </div>
+      <div class="fact-box">
+        <strong>Magdala ókori emlékei</strong>
+        A tóparti halászváros az 1. századi zsinagógáról és a faragott kőasztalról (Magdala-kő) ismert, amelyen a jeruzsálemi Templom menóráját ábrázolták.
+      </div>
+    </div>
+    <div class="link-list">
+      <a href="https://hu.wikipedia.org/wiki/Jord%C3%A1n" target="_blank" rel="noopener" class="ext-link">Wikipédia: Jordán folyó →</a>
+      <a href="https://hu.wikipedia.org/wiki/M%C3%A1ria_Magdolna" target="_blank" rel="noopener" class="ext-link">Wikipédia: Mária Magdolna →</a>
+      <button type="button" class="add-photo-mini-btn" onclick="openUploadModal('sec1')">+ Kép hozzáadása</button>
+      <button type="button" class="add-video-mini-btn" onclick="openVideoModal('sec1')">+ Videó hozzáadása</button>
+    </div>
+    <div id="gallery-sec1" class="thumb-strip"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. Megálló: Boldogmondások hegye, Tabgha és Capernaum</h2>
+    <p>A Genezáreti-tó északi partvidéke Jézus galileai működésének központja volt. A domboldali kertekből lenyűgöző panoráma nyílik a tóra, lent a parton pedig a kenyér- és halszaporítás csodájának helyszíne és Capernaum bazaltromjai sorakoznak.</p>
+    <div class="fact-grid">
+      <div class="fact-box">
+        <strong>Boldogmondások hegye és Tabgha</strong>
+        A nyolcszögletű kápolna a Hegyi Beszéd nyolc boldogmondására utal. A közeli Tabgha templomában látható az 5. századi mozaikpadló a kosár kenyérrel és két hallal.
+      </div>
+      <div class="fact-box">
+        <strong>Capernaum – Zsinagóga és Péter háza</strong>
+        A 4–5. századi fehér mészkő zsinagóga egy korábbi, 1. századi zsinagóga bazalt alapjain áll; mellette található Péter apostol házának maradványa, fölötte modern, hajóra emlékeztető templommal.
+      </div>
+    </div>
+    <div class="link-list">
+      <a href="https://hu.wikipedia.org/wiki/Tabgha" target="_blank" rel="noopener" class="ext-link">Wikipédia: Tabgha →</a>
+      <a href="https://hu.wikipedia.org/wiki/Kafarnaum" target="_blank" rel="noopener" class="ext-link">Wikipédia: Capernaum (Kafarnaum) →</a>
+      <button type="button" class="add-photo-mini-btn" onclick="openUploadModal('sec2')">+ Kép hozzáadása</button>
+      <button type="button" class="add-video-mini-btn" onclick="openVideoModal('sec2')">+ Videó hozzáadása</button>
+    </div>
+    <div id="gallery-sec2" class="thumb-strip"></div>
+  </div>
+
+  <div class="card">
+    <h2>3. Megálló és Szállás: Názáret (magyar freskó) → Betlehem</h2>
+    <p>Názáretben áll a Közel-Kelet egyik legnagyobb keresztény szentélye, az Angyali Üdvözlet bazilikája, amelyet az 1960-as években építettek a hagyomány szerinti barlang fölé. Estére továbbindulunk délre, Betlehembe.</p>
+    <div class="fact-grid">
+      <div class="fact-box">
+        <strong>Magyar freskó az oltár közelében</strong>
+        A templom nemzetközi Szűz Mária-ábrázolásai között kiemelt helyen, az oltár közelében látható a magyarok adományából készült alkotás (Magna Domina Hungarorum).
+      </div>
+      <div class="fact-box">
+        <strong>Érkezés Betlehembe</strong>
+        A nap végén elfoglaljuk a következő éjszakák bázisául szolgáló szállásunkat Betlehemben, ahol vacsora várja a csoportot.
+      </div>
+    </div>
+    <div class="link-list">
+      <a href="https://hu.wikipedia.org/wiki/N%C3%A1z%C3%A1ret" target="_blank" rel="noopener" class="ext-link">Wikipédia: Názáret →</a>
+      <a href="https://hu.wikipedia.org/wiki/Betlehem" target="_blank" rel="noopener" class="ext-link">Wikipédia: Betlehem →</a>
+      <button type="button" class="add-photo-mini-btn" onclick="openUploadModal('sec3')">+ Kép hozzáadása</button>
+      <button type="button" class="add-video-mini-btn" onclick="openVideoModal('sec3')">+ Videó hozzáadása</button>
+    </div>
+    <div id="gallery-sec3" class="thumb-strip"></div>
+  </div>
+
+  <div class="card">
+    <h2>Saját útikönyv jegyzetek (2. nap)</h2>
+    <textarea id="dayNotes" class="notes-area" placeholder="Írd ide a saját kiegészítéseidet a 2. naphoz..."></textarea>
+
+    <div class="link-list">
+      <button type="button" class="add-photo-mini-btn" onclick="openUploadModal('notes')">+ Kép hozzáadása</button>
+      <button type="button" class="add-video-mini-btn" onclick="openVideoModal('notes')">+ Videó hozzáadása</button>
+    </div>
+    <div id="gallery-notes" class="thumb-strip"></div>
+
+    <div class="btn-row">
+      <button class="save-note-btn" onclick="saveNotesOnly()">Gyors mentés böngészőbe</button>
+      <button class="download-html-btn" onclick="saveAndDownloadHtml()">Mentés és letöltés (2nap.html)</button>
+      <span id="saveStatus" class="save-status"></span>
+    </div>
+  </div>
+
+</div>
+
+<div id="uploadModalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeUploadModal()">
+  <div class="upload-modal">
+    <h3>Kép hozzáadása</h3>
+    <div id="pasteZone" class="paste-zone">
+      Nyomj <strong>Ctrl + V</strong>-t a vágólapra másolt kép beillesztéséhez,<br>vagy válassz fájlt alább:
+      <img id="pastePreviewImg" class="paste-preview-img" src="" alt="Előnézet">
+    </div>
+    <div class="modal-field">
+      <label for="modalFileInput">Képfájl(ok) kiválasztása számítógépről</label>
+      <input type="file" id="modalFileInput" accept="image/*" multiple>
+    </div>
+    <div class="modal-field">
+      <label for="modalCaptionInput">Kép címe / aláírása</label>
+      <input type="text" id="modalCaptionInput" placeholder="Pl. Tabgha kenyér- és halmozaik">
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" onclick="closeUploadModal()">Mégse</button>
+      <button type="button" class="btn-confirm" onclick="confirmPhotoUpload()">Hozzáadás</button>
+    </div>
+  </div>
+</div>
+
+<div id="videoModalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeVideoModal()">
+  <div class="upload-modal">
+    <h3>Online videó hozzáadása</h3>
+    <div class="modal-field">
+      <label for="videoUrlInput">Videó webcíme (YouTube, Vimeo stb. URL)</label>
+      <input type="url" id="videoUrlInput" placeholder="Pl. https://www.youtube.com/watch?v=...">
+    </div>
+    <div class="modal-field">
+      <label for="videoCaptionInput">Videó címe / leírása</label>
+      <input type="text" id="videoCaptionInput" placeholder="Pl. Genezáreti-tó és Capernaum">
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" onclick="closeVideoModal()">Mégse</button>
+      <button type="button" class="btn-confirm" onclick="confirmVideoAdd()">Hozzáadás</button>
+    </div>
+  </div>
+</div>
+
+<div id="lightboxBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeLightbox()">
+  <div class="lightbox-box">
+    <div id="lbContentWrap" class="lightbox-img-wrap">
+      <button type="button" class="lb-nav lb-prev" onclick="stepLightbox(-1)" title="Előző elem">‹</button>
+      <div id="lbMediaContainer" style="width:100%; display:flex; justify-content:center; align-items:center;"></div>
+      <button type="button" class="lb-nav lb-next" onclick="stepLightbox(1)" title="Következő elem">›</button>
+    </div>
+    <div class="lb-footer">
+      <span id="lbMetaTag" class="lb-meta-tag">2napkep1.jpg (1 / 1)</span>
+      <input type="text" id="lbCaptionInput" class="lb-caption-input" placeholder="Cím / leírás..." onchange="updateLightboxCaption(this.value)">
+      <a id="lbExtOpenLink" href="#" target="_blank" rel="noopener" class="lb-btn-ext" style="display:none;">Megnyitás YouTube-on / új lapon ↗</a>
+      <button type="button" class="lb-btn-del" onclick="deleteCurrentLightboxMedia()">Törlés</button>
+      <button type="button" class="lb-btn-close" onclick="closeLightbox()">Bezárás</button>
+    </div>
+  </div>
+</div>
+
+<script id="embedded-notes-data" type="text/plain"></script>
+<script id="embedded-photos-data" type="application/json">[]</script>
+
+<script>
+const DAY_NUM = 2;
+const DEFAULT_START = "2027-06-20";
+const STORAGE_KEY = "il_tour_day2_notes_v1";
+const MEDIA_KEY = "il_tour_day2_media_v1";
+const FILE_NAME = "2nap.html";
+
+let mediaList = [];
+let activeUploadSection = "notes";
+let pastedResizedDataUrl = null;
+let activeAlbumIndices = [];
+let activeAlbumPos = 0;
+
+function formatHunFull(baseStr, offset) {
+  const parts = baseStr.split("-");
+  if (parts.length !== 3) return baseStr;
+  const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  dt.setDate(dt.getDate() + offset);
+  const months = ["január", "február", "március", "április", "május", "június", "július", "augusztus", "szeptember", "október", "november", "december"];
+  const weekdays = ["vasárnap", "hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat"];
+  return dt.getFullYear() + ". " + months[dt.getMonth()] + " " + String(dt.getDate()).padStart(2, "0") + ". (" + weekdays[dt.getDay()] + ")";
+}
+
+function applyDateConfig() {
+  const cfg = window.UTAZAS_CONFIG || {};
+  const startStr = cfg.indulasDatum || DEFAULT_START;
+  const sub = document.getElementById("dayHeaderSub");
+  const rest = sub.textContent.split("•").slice(1).join("•");
+  sub.textContent = formatHunFull(startStr, DAY_NUM - 1) + " •" + rest;
+}
+
+function parseVideoUrl(url) {
+  if (!url) return null;
+  let ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  if (ytMatch && ytMatch[1]) {
+    const id = ytMatch[1];
+    return {
+      provider: "youtube",
+      embedUrl: "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0",
+      thumbUrl: "https://img.youtube.com/vi/" + id + "/hqdefault.jpg"
+    };
+  }
+  let vimeoMatch = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vimeoMatch && vimeoMatch[1]) {
+    const id = vimeoMatch[1];
+    return {
+      provider: "vimeo",
+      embedUrl: "https://player.vimeo.com/video/" + id + "?autoplay=1",
+      thumbUrl: ""
+    };
+  }
+  return {
+    provider: "other",
+    embedUrl: url,
+    thumbUrl: ""
+  };
+}
+
+function renderAllGalleries() {
+  document.querySelectorAll(".thumb-strip").forEach(el => { el.innerHTML = ""; });
+
+  let photoCounter = 0;
+  let videoCounter = 0;
+
+  mediaList.forEach((item, globalIdx) => {
+    const secId = item.section || "notes";
+    const container = document.getElementById("gallery-" + secId) || document.getElementById("gallery-notes");
+    if (!container) return;
+
+    const thumb = document.createElement("div");
+    thumb.className = "thumb-item";
+
+    if (item.type === "video") {
+      videoCounter++;
+      const autoName = DAY_NUM + "napvideo" + videoCounter;
+      item._autoName = autoName;
+      thumb.title = (item.caption ? item.caption + " – " : "") + "Kattints a videó lejátszásához";
+      thumb.onclick = function() { openLightbox(secId, globalIdx); };
+
+      if (item.thumbUrl) {
+        thumb.innerHTML = `
+          <img src="${item.thumbUrl}" alt="${autoName}">
+          <div class="video-play-badge">▶</div>
+          <div class="thumb-cap">${item.caption ? item.caption : autoName}</div>
+        `;
+      } else {
+        thumb.innerHTML = `
+          <div class="video-fallback-thumb">▶</div>
+          <div class="thumb-cap">${item.caption ? item.caption : autoName}</div>
+        `;
+      }
+    } else {
+      photoCounter++;
+      const autoName = DAY_NUM + "napkep" + photoCounter + ".jpg";
+      item._autoName = autoName;
+      thumb.title = (item.caption ? item.caption + " – " : "") + "Kattints az album megnyitásához";
+      thumb.onclick = function() { openLightbox(secId, globalIdx); };
+
+      thumb.innerHTML = `
+        <img src="${item.dataUrl}" alt="${autoName}">
+        <div class="thumb-cap">${item.caption ? item.caption : autoName}</div>
+      `;
+    }
+    container.appendChild(thumb);
+  });
+}
+
+function openUploadModal(sectionId) {
+  activeUploadSection = sectionId;
+  pastedResizedDataUrl = null;
+  document.getElementById("modalFileInput").value = "";
+  document.getElementById("modalCaptionInput").value = "";
+  const pz = document.getElementById("pasteZone");
+  pz.classList.remove("has-image");
+  pz.innerHTML = 'Nyomj <strong>Ctrl + V</strong>-t a vágólapra másolt kép beillesztéséhez,<br>vagy válassz fájlt alább:<img id="pastePreviewImg" class="paste-preview-img" src="" alt="Előnézet">';
+  document.getElementById("uploadModalBackdrop").classList.add("open");
+}
+
+function closeUploadModal() {
+  document.getElementById("uploadModalBackdrop").classList.remove("open");
+}
+
+function openVideoModal(sectionId) {
+  activeUploadSection = sectionId;
+  document.getElementById("videoUrlInput").value = "";
+  document.getElementById("videoCaptionInput").value = "";
+  document.getElementById("videoModalBackdrop").classList.add("open");
+  setTimeout(() => document.getElementById("videoUrlInput").focus(), 50);
+}
+
+function closeVideoModal() {
+  document.getElementById("videoModalBackdrop").classList.remove("open");
+}
+
+function confirmVideoAdd() {
+  const urlVal = document.getElementById("videoUrlInput").value.trim();
+  const capVal = document.getElementById("videoCaptionInput").value.trim();
+  if (!urlVal) {
+    alert("Kérlek illeszd be a videó webcímét (URL)!");
+    return;
+  }
+  const parsed = parseVideoUrl(urlVal);
+  mediaList.push({
+    type: "video",
+    section: activeUploadSection,
+    url: urlVal,
+    embedUrl: parsed.embedUrl,
+    thumbUrl: parsed.thumbUrl,
+    caption: capVal
+  });
+  closeVideoModal();
+  renderAllGalleries();
+  try {
+    localStorage.setItem(MEDIA_KEY, JSON.stringify(mediaList));
+    showStatus("Videó hozzáadva! A végleges mentéshez kattints a zöld letöltőgombra.");
+  } catch (e) {
+    showStatus("Videó hozzáadva! Kattints a zöld mentőgombra a fájlba íráshoz.");
+  }
+}
+
+function resizeImageBlob(blob, maxWidth = 800, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        let w = img.width;
+        let h = img.height;
+        if (w > maxWidth) {
+          h = Math.round((h * maxWidth) / w);
+          w = maxWidth;
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+}
+
+document.addEventListener("paste", async function(e) {
+  if (!document.getElementById("uploadModalBackdrop").classList.contains("open")) return;
+  const items = e.clipboardData && e.clipboardData.items;
+  if (!items) return;
+
+  for (let i = 0; i < items.length; i++) {
+    if (items[i].type.indexOf("image") !== -1) {
+      e.preventDefault();
+      const blob = items[i].getAsFile();
+      if (blob) {
+        pastedResizedDataUrl = await resizeImageBlob(blob, 800, 0.82);
+        const pz = document.getElementById("pasteZone");
+        pz.classList.add("has-image");
+        pz.innerHTML = 'Vágólapról beillesztett kép kész! Add meg a címét és kattints a Hozzáadás gombra:<img id="pastePreviewImg" class="paste-preview-img" style="display:block;" src="' + pastedResizedDataUrl + '" alt="Beillesztett kép">';
+      }
+      break;
+    }
+  }
+});
+
+async function confirmPhotoUpload() {
+  const input = document.getElementById("modalFileInput");
+  const cap = document.getElementById("modalCaptionInput").value.trim();
+
+  if (!pastedResizedDataUrl && (!input.files || input.files.length === 0)) {
+    alert("Illessz be egy képet (Ctrl+V) vagy válassz ki egy képfájlt!");
+    return;
+  }
+
+  if (pastedResizedDataUrl) {
+    mediaList.push({
+      type: "photo",
+      section: activeUploadSection,
+      dataUrl: pastedResizedDataUrl,
+      caption: cap
+    });
+  }
+
+  if (input.files && input.files.length > 0) {
+    for (let i = 0; i < input.files.length; i++) {
+      const resized = await resizeImageBlob(input.files[i], 800, 0.82);
+      mediaList.push({
+        type: "photo",
+        section: activeUploadSection,
+        dataUrl: resized,
+        caption: cap
+      });
+    }
+  }
+
+  closeUploadModal();
+  renderAllGalleries();
+  try {
+    localStorage.setItem(MEDIA_KEY, JSON.stringify(mediaList));
+    showStatus("Kép hozzáadva! Ne felejtsd el a zöld gombbal véglegesíteni a fájlba.");
+  } catch (e) {
+    showStatus("Kép hozzáadva! Kattints a zöld mentőgombra a fájlba íráshoz.");
+  }
+}
+
+function openLightbox(sectionId, globalIdx) {
+  activeAlbumIndices = [];
+  mediaList.forEach((p, idx) => {
+    if ((p.section || "notes") === sectionId) {
+      activeAlbumIndices.push(idx);
+    }
+  });
+  activeAlbumPos = activeAlbumIndices.indexOf(globalIdx);
+  if (activeAlbumPos < 0) activeAlbumPos = 0;
+  updateLightboxView();
+  document.getElementById("lightboxBackdrop").classList.add("open");
+}
+
+function closeLightbox() {
+  document.getElementById("lbMediaContainer").innerHTML = "";
+  document.getElementById("lightboxBackdrop").classList.remove("open");
+}
+
+function updateLightboxView() {
+  if (activeAlbumIndices.length === 0) {
+    closeLightbox();
+    return;
+  }
+  const globalIdx = activeAlbumIndices[activeAlbumPos];
+  const item = mediaList[globalIdx];
+  const container = document.getElementById("lbMediaContainer");
+  const extBtn = document.getElementById("lbExtOpenLink");
+
+  if (item.type === "video") {
+    const isLocalFile = window.location.protocol === "file:";
+    if (isLocalFile) {
+      const thumbBlock = item.thumbUrl ? `<img src="${item.thumbUrl}" alt="">` : "";
+      container.innerHTML = `
+        <div class="video-local-fallback">
+          ${thumbBlock}
+          <p style="margin-bottom:0.9rem; color:#e2e8f0; font-size:0.95rem;">A helyi mappából (<code>file://</code>) megnyitott oldalaknál a YouTube biztonsági okokból blokkolja a beágyazást (Hiba 153).<br>Kattints az alábbi gombra a videó közvetlen megnyitásához:</p>
+          <a href="${item.url}" target="_blank" rel="noopener" class="video-big-play-btn">▶ Videó lejátszása a YouTube-on</a>
+        </div>
+      `;
+    } else {
+      container.innerHTML = `<div class="video-embed-wrap"><iframe src="${item.embedUrl}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+    }
+    extBtn.href = item.url;
+    extBtn.style.display = "inline-block";
+  } else {
+    container.innerHTML = `<img src="${item.dataUrl}" alt="${item._autoName || ''}">`;
+    extBtn.style.display = "none";
+  }
+
+  document.getElementById("lbMetaTag").textContent = (item._autoName || "") + " (" + (activeAlbumPos + 1) + " / " + activeAlbumIndices.length + ")";
+  document.getElementById("lbCaptionInput").value = item.caption || "";
+
+  const navVisible = activeAlbumIndices.length > 1 ? "block" : "none";
+  document.querySelector(".lb-prev").style.display = navVisible;
+  document.querySelector(".lb-next").style.display = navVisible;
+}
+
+function stepLightbox(delta) {
+  if (activeAlbumIndices.length <= 1) return;
+  activeAlbumPos = (activeAlbumPos + delta + activeAlbumIndices.length) % activeAlbumIndices.length;
+  updateLightboxView();
+}
+
+function updateLightboxCaption(newCap) {
+  const globalIdx = activeAlbumIndices[activeAlbumPos];
+  if (mediaList[globalIdx]) {
+    mediaList[globalIdx].caption = newCap;
+    try { localStorage.setItem(MEDIA_KEY, JSON.stringify(mediaList)); } catch(e) {}
+    renderAllGalleries();
+  }
+}
+
+function deleteCurrentLightboxMedia() {
+  const globalIdx = activeAlbumIndices[activeAlbumPos];
+  const secId = mediaList[globalIdx].section || "notes";
+  mediaList.splice(globalIdx, 1);
+  try { localStorage.setItem(MEDIA_KEY, JSON.stringify(mediaList)); } catch(e) {}
+  renderAllGalleries();
+
+  activeAlbumIndices = [];
+  mediaList.forEach((p, idx) => {
+    if ((p.section || "notes") === secId) activeAlbumIndices.push(idx);
+  });
+  if (activeAlbumPos >= activeAlbumIndices.length) activeAlbumPos = activeAlbumIndices.length - 1;
+  updateLightboxView();
+}
+
+document.addEventListener("keydown", function(e) {
+  if (!document.getElementById("lightboxBackdrop").classList.contains("open")) return;
+  if (e.key === "ArrowLeft") stepLightbox(-1);
+  if (e.key === "ArrowRight") stepLightbox(1);
+  if (e.key === "Escape") closeLightbox();
+});
+
+window.onload = function() {
+  applyDateConfig();
+
+  const embeddedEl = document.getElementById("embedded-notes-data");
+  const embeddedText = embeddedEl ? embeddedEl.textContent.trim() : "";
+  const localText = localStorage.getItem(STORAGE_KEY) || "";
+  document.getElementById("dayNotes").value = localText || embeddedText;
+
+  let loadedMedia = [];
+  try {
+    const localMediaRaw = localStorage.getItem(MEDIA_KEY);
+    if (localMediaRaw) {
+      loadedMedia = JSON.parse(localMediaRaw);
+    } else {
+      const embMediaEl = document.getElementById("embedded-photos-data");
+      if (embMediaEl && embMediaEl.textContent.trim()) {
+        loadedMedia = JSON.parse(embMediaEl.textContent.trim());
+      }
+    }
+  } catch (e) {
+    loadedMedia = [];
+  }
+  mediaList = loadedMedia;
+  renderAllGalleries();
+};
+
+function showStatus(msg) {
+  const st = document.getElementById("saveStatus");
+  st.textContent = msg;
+  setTimeout(() => { st.textContent = ""; }, 4000);
+}
+
+function saveNotesOnly() {
+  const val = document.getElementById("dayNotes").value;
+  localStorage.setItem(STORAGE_KEY, val);
+  try {
+    localStorage.setItem(MEDIA_KEY, JSON.stringify(mediaList));
+    showStatus("Jegyzet, képek és videók elmentve a böngészőbe!");
+  } catch (e) {
+    showStatus("Szöveg elmentve! Több képhez használd a zöld HTML letöltőgombot.");
+  }
+}
+
+function saveAndDownloadHtml() {
+  const val = document.getElementById("dayNotes").value;
+  localStorage.setItem(STORAGE_KEY, val);
+  try { localStorage.setItem(MEDIA_KEY, JSON.stringify(mediaList)); } catch(e) {}
+
+  document.getElementById("lbMediaContainer").innerHTML = "";
+  document.getElementById("embedded-notes-data").textContent = val;
+  document.getElementById("dayNotes").textContent = val;
+  document.getElementById("embedded-photos-data").textContent = JSON.stringify(mediaList);
+
+  const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = FILE_NAME;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  showStatus("Letöltve (" + FILE_NAME + ") a jegyzetekkel, képekkel és videókkal!");
+}
+</script>
+</body>
+</html>
